@@ -1,15 +1,7 @@
-import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
-import { ArrowLink } from "../../components/ui";
-import { motion } from "motion/react";
-import { fadeUp } from "../../utils/motion";
-export function ProjectCard({ project, index, total }) {
-    const cls = [
-        "project-card",
-        project.featured && "project-card--feature",
-        !project.image && "project-card--plain",
-    ]
-        .filter(Boolean)
-        .join(" ");
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { Arrow } from "../../components/ui";
+export function ProjectCard({ project, index, total, active, visible, onSelect }) {
+    const live = project.status === "Live demo";
     const label = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    return (_jsxs(motion.article, { className: cls, variants: fadeUp, children: [project.image && (_jsxs(_Fragment, { children: [_jsx("img", { src: project.image, alt: "", loading: "lazy", decoding: "async" }), _jsx("div", { className: "project-overlay" })] })), _jsxs("div", { className: "project-content", children: [_jsx("small", { children: label }), _jsx("h3", { children: project.title }), _jsx("b", { children: project.category }), project.description && _jsx("p", { children: project.description }), project.link && (_jsxs(ArrowLink, { href: project.link, light: true, children: ["View case study", _jsxs("span", { className: "sr-only", children: [": ", project.title] })] }))] })] }));
+    return (_jsxs("article", { className: `project-card${active ? " project-card--feature" : ""}`, "aria-hidden": !visible, inert: !visible, children: [_jsx("img", { src: project.image, alt: project.title + " AI-generated concept visual", loading: "lazy", decoding: "async" }), _jsx("div", { className: "project-overlay" }), _jsxs("div", { className: "project-content", children: [_jsx("small", { children: label }), _jsx("span", { className: "project-status", children: project.status }), _jsx("h3", { children: project.title }), _jsx("b", { children: project.category }), active && _jsx("small", { className: "project-visual-label", children: "AI-generated concept visual" }), active && _jsxs(_Fragment, { children: [_jsx("p", { children: project.description }), _jsxs("div", { className: "project-actions", children: [_jsxs("a", { className: "arrow-link arrow-link--light", href: project.link, ...(live ? { target: "_blank", rel: "noopener noreferrer" } : {}), children: [live ? "Live Demo" : "View case study", _jsx(Arrow, {})] }), project.github && _jsxs("a", { className: "arrow-link arrow-link--light", href: project.github, target: "_blank", rel: "noopener noreferrer", children: ["GitHub ", _jsx(Arrow, {})] })] })] })] }), !active && _jsx("button", { className: "project-select", type: "button", "aria-label": `Expand ${project.title}`, onClick: onSelect })] }));
 }

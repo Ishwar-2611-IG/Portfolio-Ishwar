@@ -72,7 +72,8 @@
   color: var(--ink);
   font-family: var(--serif);
   font-size: clamp(34px, 6vw, 46px);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   line-height: 1;
 }
 
@@ -364,4 +365,19 @@
   .contact-modal__field textarea {
     transition-duration: 1ms;
   }
+}
+/* A theme-matched, accessible native select with a clear control affordance. */
+.contact-modal__select-wrap { position: relative; min-width: 0; }
+.contact-modal__select-wrap select { appearance: none; padding-right: 42px; cursor: pointer; font-weight: 500; }
+.contact-modal__select-wrap select:hover { border-color: var(--blue); background: var(--paper); }
+.contact-modal__select-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--blue); }
+.contact-modal__select-wrap option { background: var(--paper); color: var(--ink); }
+.contact-modal__email-fallback { display: block; width: fit-content; margin-top: 8px; text-decoration: underline; font-weight: 700; }
+@supports (appearance: base-select) {
+  .contact-modal__select-wrap select, .contact-modal__select-wrap select::picker(select) { appearance: base-select; }
+  .contact-modal__select-wrap select::picker-icon { display: none; }
+  .contact-modal__select-wrap select::picker(select) { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 5px; box-shadow: 0 12px 32px rgba(var(--shadow-ink), .18); }
+  .contact-modal__select-wrap option { padding: 11px 12px; border-radius: 5px; }
+  .contact-modal__select-wrap option:hover, .contact-modal__select-wrap option:focus-visible { background: color-mix(in srgb, var(--tan) 20%, var(--paper)); }
+  .contact-modal__select-wrap option:checked { font-weight: 700; color: var(--blue); }
 }

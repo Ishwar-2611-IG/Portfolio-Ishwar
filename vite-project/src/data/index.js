@@ -27,17 +27,12 @@ export const principles = [
     "Component-driven architecture",
 ];
 export const projects = [
-    {
-        title: "TaskFlow",
-        category: "Product / Web App",
-        description: "A productivity platform designed around fast collaboration, clear hierarchy and frictionless team workflows.",
-        image: "/assets/taskflow.jpg",
-        link: "#contact",
-        featured: true,
-    },
-    { title: "ShopEase", category: "Commerce / Experience", image: "/assets/shopease.jpg" },
-    { title: "Mindly", category: "Editorial / Platform", image: "/assets/mindly.jpg" },
-    { title: "Arc Studio", category: "Identity / Digital" },
+    { title: "Nexto", category: "E-commerce / MERN", description: "A full-stack fashion storefront with a product catalog, shopping cart, checkout, and role-based administration.", image: "/projects/nexto.webp", link: "https://nexto-frontend.vercel.app/", github: "https://github.com/Ishwar-2611-IG/NEXTO-frontend", status: "Live demo" },
+    { title: "Nexus CRM", category: "CRM / Full-stack SaaS", description: "A workspace-based CRM for managing contacts, leads, deals, and business analytics with PostgreSQL.", image: "/projects/nexus.webp", link: "https://nexus-crm-ishwar.vercel.app/", github: "https://github.com/Ishwar-2611-IG/NEXUS-CRM", status: "Live demo" },
+    { title: "DevCollab", category: "Developer tools / Real-time", description: "A collaborative coding workspace designed for live editing, team presence, and code review.", image: "/projects/devcollab.webp", link: "#contact", status: "In development" },
+    { title: "PulseStack", category: "Observability / DevOps", description: "An API monitoring platform designed to track uptime, latency, and incidents with configurable alerts.", image: "/projects/pulsestack.webp", link: "#contact", status: "Planned" },
+    { title: "FlowPilot", category: "Automation / No-code", description: "A visual workflow automation platform designed to connect apps, triggers, and background tasks.", image: "/projects/flowpilot.webp", link: "#contact", status: "Planned" },
+    { title: "Atlas AI", category: "AI / Personal assistant", description: "A planned AI assistant combining conversational voice, contextual memory, and task automation.", image: "/projects/atlas.webp", link: "#contact", status: "Planned" },
 ];
 export const learningCategories = [
     {

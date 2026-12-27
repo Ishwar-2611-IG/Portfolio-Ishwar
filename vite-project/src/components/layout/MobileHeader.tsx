@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import igMonogram from "@/imports/ig-monogram.webp";
 import { sections } from "../../data";
 
 interface Props {
@@ -25,7 +26,7 @@ export function MobileHeader({ progress, menuOpen, onToggleMenu, onNavigate }: P
         onClick={() => onNavigate("home")}
         aria-label="Back to top"
       >
-        IG
+        <img src={igMonogram} alt="" width={38} height={38} />
       </button>
 
       <span className="mobile-progress" aria-hidden="true">{progress}%</span>

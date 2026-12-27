@@ -47,7 +47,7 @@ export function About({ onNavigate }: Props) {
         </ol>
         <div className="architecture">
           <img
-            src="https://images.unsplash.com/photo-1565626424178-c699f6601afd?auto=format&fit=crop&w=1100&q=80"
+            src="/architecture.webp"
             alt="Geometric concrete architecture"
             width={1100}
             height={1400}

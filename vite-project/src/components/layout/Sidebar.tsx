@@ -1,4 +1,4 @@
-import igMonogram from "@/imports/Sleek_Black_and_Blue_IG_Monogram.png";
+import igMonogram from "@/imports/ig-monogram.webp";
 import { sections, type SectionId } from "../../data";
 
 interface Props {
@@ -38,7 +38,7 @@ export function Sidebar({ active, progress, onNavigate }: Props) {
 
       <div className="scroll-meter" role="status" aria-label={`Page scrolled ${progress}%`}>
         <span className="scroll-word scroll-word--sidebar">Scroll</span>
-        <div className="meter-track">
+        <div className="meter-track" aria-hidden="true">
           <span style={{ height: `${Math.max(progress, 2)}%` }} />
         </div>
         <strong>{progress}%</strong>

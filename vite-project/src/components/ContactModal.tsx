@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
-import { Mail, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Mail, MessageCircle, X } from "lucide-react";
 import "./ContactModal.css";
+import { contact } from "../data";
 
 const WHATSAPP_PHONE = "919156878033";
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -225,6 +226,12 @@ export default function ContactModal({ trigger }: ContactModalProps) {
     });
   }
 
+  function emailDraft() {
+    const subject = `${form.inquiry} — Portfolio inquiry`;
+    const body = [`Name: ${form.name.trim()}`, `Phone: ${form.phone.trim()}`, `Email: ${form.email.trim()}`, `Inquiry: ${form.inquiry}`, "", form.message.trim()].join("\n");
+    return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   async function sendEmail() {
     if (!validateForm() || loading) return;
 
@@ -234,7 +241,7 @@ export default function ContactModal({ trigger }: ContactModalProps) {
     }
 
     if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      setStatus({ type: "error", text: "Email service is not configured yet." });
+      setStatus({ type: "error", text: "Direct email is unavailable. You can open a prepared email draft below." });
       return;
     }
 
@@ -246,6 +253,10 @@ export default function ContactModal({ trigger }: ContactModalProps) {
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.inquiry,
+          title: form.inquiry,
           from_name: form.name.trim(),
           from_email: form.email.trim(),
           phone: form.phone.trim(),
@@ -260,7 +271,7 @@ export default function ContactModal({ trigger }: ContactModalProps) {
       setForm(initialForm);
       setErrors({});
     } catch {
-      setStatus({ type: "error", text: "Unable to send email. Please try again." });
+      setStatus({ type: "error", text: "Direct email could not be sent. Please retry or open a prepared email draft below." });
     } finally {
       setLoading(false);
     }
@@ -374,6 +385,7 @@ export default function ContactModal({ trigger }: ContactModalProps) {
 
                 <div className="contact-modal__field">
                   <label htmlFor={fieldIds.inquiry}>Reason for contacting</label>
+                  <div className="contact-modal__select-wrap">
                   <select
                     id={fieldIds.inquiry}
                     name="inquiry"
@@ -382,6 +394,8 @@ export default function ContactModal({ trigger }: ContactModalProps) {
                   >
                     {inquiryTypes.map((type) => <option key={type} value={type}>{type}</option>)}
                   </select>
+                  <ChevronDown className="contact-modal__select-icon" size={18} aria-hidden="true" />
+                  </div>
                 </div>
 
                 <div className="contact-modal__field">
@@ -425,6 +439,9 @@ export default function ContactModal({ trigger }: ContactModalProps) {
                     aria-live={status.type === "error" ? "assertive" : "polite"}
                   >
                     {status.text}
+                    {status.type === "error" && status.text.includes("email draft") && (
+                      <a className="contact-modal__email-fallback" href={emailDraft()}>Open email draft instead</a>
+                    )}
                   </p>
                 )}
 
@@ -449,7 +466,7 @@ export default function ContactModal({ trigger }: ContactModalProps) {
                 </div>
 
                 <p className="contact-modal__note">
-                  WhatsApp opens with your message ready; press Send there to deliver it. Email submissions are sent securely through the configured email service.
+                  WhatsApp opens with your message ready; press Send there to deliver it. Email sends directly when the service is available; otherwise you can open a prepared draft.
                 </p>
               </form>
             </div>

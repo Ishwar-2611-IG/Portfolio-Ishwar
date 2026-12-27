@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import type { PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import type { Experience } from "../../data";
 import { VIEWPORT, fadeUp } from "../../utils/motion";
@@ -12,6 +12,19 @@ interface Props {
 }
 
 export function TimelineItem({ item, value, index, onHover }: Props) {
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function clearHover() {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+    hoverTimer.current = null;
+  }
+  useEffect(() => () => {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+  }, []);
+  function handlePointerEnter(event: PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== "mouse") return;
+    clearHover();
+    hoverTimer.current = setTimeout(onHover, 140);
+  }
   return (
     <motion.div
       variants={fadeUp}
@@ -23,11 +36,8 @@ export function TimelineItem({ item, value, index, onHover }: Props) {
       <AccordionItem
         value={value}
         className="experience-item"
-        onPointerEnter={(event: PointerEvent<HTMLDivElement>) => {
-          if (event.pointerType === "mouse") onHover();
-        }}
       >
-        <AccordionTrigger className="experience-trigger">
+        <AccordionTrigger className="experience-trigger" onPointerEnter={handlePointerEnter} onPointerLeave={clearHover} onPointerDown={clearHover}>
           <span className="experience-index">
             {String(index + 1).padStart(2, "0")}
           </span>

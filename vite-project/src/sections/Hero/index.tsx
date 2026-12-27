@@ -1,6 +1,6 @@
 import { Arrow, SectionLabel } from "../../components/ui";
 import { contact } from "../../data";
-import imageIshwar from "../../imports/ishwaaar.png";
+import imageIshwar from "../../imports/ishwaaar.webp";
 import { motion } from "motion/react";
 import { drawLine, fadeUp, heroImage, heroSub, heroTitle, staggerContainer } from "../../utils/motion";
 
