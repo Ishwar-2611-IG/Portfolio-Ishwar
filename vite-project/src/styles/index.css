@@ -26,7 +26,7 @@
 
 /* ============ Base ============ */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }
 body {
   margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   font-family: var(--sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
@@ -399,7 +399,7 @@ footer a:hover { color: var(--blue); }
 /* Featured project focus carousel */
 .work { padding-right: var(--pad); }
 .work .section-heading { padding-right: 0; }
-.project-carousel { overflow: hidden; touch-action: pan-y; }
+.project-carousel { overflow: hidden; overscroll-behavior-x: contain; touch-action: pan-y; }
 .project-carousel:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .project-rail { overflow: visible; padding: 0; gap: 14px; scroll-snap-type: none; transform: translateX(var(--desktop-offset)); transition: transform 450ms var(--ease); }
 .project-card { flex: 0 0 calc(20% - 5.6px); min-width: 0; min-height: clamp(380px, 34vw, 460px); transition: flex-basis 450ms var(--ease); }

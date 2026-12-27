@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionLabel } from "../../components/ui";
@@ -10,10 +10,28 @@ import { ProjectCard } from "./ProjectCard";
 export function Work() {
   const [active, setActive] = useState(0);
   const wheelTime = useRef(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const last = projects.length - 1;
   const start = Math.max(0, Math.min(active - 1, last - 2));
   const go = (i: number) => setActive(Math.max(0, Math.min(last, i)));
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      // Consume horizontal wheel gestures even at either end of the carousel.
+      // Vertical scrolling and browser zoom remain unaffected.
+      if (event.cancelable) event.preventDefault();
+      if (Math.abs(event.deltaX) < 12) return;
+      const now = Date.now();
+      if (now - wheelTime.current < 400) return;
+      wheelTime.current = now;
+      setActive((current) => Math.max(0, Math.min(last, current + (event.deltaX > 0 ? 1 : -1))));
+    };
+    carousel.addEventListener('wheel', handleWheel, { passive: false });
+    return () => carousel.removeEventListener('wheel', handleWheel);
+  }, [last]);
   const style = {
     "--desktop-offset": `calc(-${start * 20}% - ${start * 8.4}px)`,
     "--mobile-offset": `calc(-${active * 100}% - ${active * 14}px)`,
@@ -35,19 +53,13 @@ export function Work() {
           </div>
         </div>
       </motion.div>
-      <div className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects" tabIndex={0}
+      <div ref={carouselRef} className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects" tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(active + (e.key === "ArrowRight" ? 1 : -1)); }
           if (e.key === "Home" || e.key === "End") { e.preventDefault(); go(e.key === "Home" ? 0 : last); }
         }}
-        onWheel={(e) => {
-          if (Math.abs(e.deltaX) < 12 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-          const now = Date.now();
-          if (now - wheelTime.current < 400) return;
-          wheelTime.current = now;
-          go(active + (e.deltaX > 0 ? 1 : -1));
-        }}
         onTouchStart={(e) => { touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+        onTouchCancel={() => { touchStart.current = null; }}
         onTouchEnd={(e) => {
           if (!touchStart.current) return;
           const dx = e.changedTouches[0].clientX - touchStart.current.x;
